@@ -24,7 +24,8 @@ const JoinUs = () => {
         });
 
         try {
-            const response = await fetch('https://formspree.io/f/YOUR_FORM_ID_2', {
+            const formId = import.meta.env.VITE_FORMSPREE_JOIN_US_ID;
+            const response = await fetch(`https://formspree.io/f/${formId}`, {
                 method: 'POST',
                 body: formDataToSend,
                 headers: {
